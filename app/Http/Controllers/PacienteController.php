@@ -133,6 +133,7 @@ class PacienteController extends Controller
                 'diagnostico' => $consulta->diagnostico,
                 'tratamiento' => $consulta->tratamiento,
                 'trata' => $consulta->trata,
+                'recomendaciones' => $consulta->recomendaciones,
                 'receta' => $consulta->receta,
                 'observaciones' => $consulta->observaciones,
                 'temperatura' => $consulta->temperatura,

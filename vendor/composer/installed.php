@@ -3,7 +3,7 @@
         'name' => 'laravel/react-starter-kit',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '4f44790c1cad36ad6c6e2beeea7c60d9d1e7d0d8',
+        'reference' => 'cef5c9c660641b7577030c2c04c63a303983a3f1',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -445,7 +445,7 @@
         'laravel/react-starter-kit' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '4f44790c1cad36ad6c6e2beeea7c60d9d1e7d0d8',
+            'reference' => 'cef5c9c660641b7577030c2c04c63a303983a3f1',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

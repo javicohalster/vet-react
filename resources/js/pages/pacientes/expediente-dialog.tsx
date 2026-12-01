@@ -15,6 +15,7 @@ interface ConsultaExpediente {
     diagnostico: string | null;
     tratamiento: string | null;
     trata: string | null;
+    recomendaciones: string | null;
     receta: string | null;
     observaciones: string | null;
     temperatura: string | null;
@@ -96,6 +97,7 @@ export function EspedienteDialog({ pacienteId, onClose }: { pacienteId: number |
                                     <Campo etiqueta="Tratamiento" valor={c.trata} />
                                     <Campo etiqueta="Medicamentos" valor={c.tratamiento} />
                                     <Campo etiqueta="Indicaciones" valor={c.receta} />
+                                    <Campo etiqueta="Recomendaciones" valor={c.recomendaciones} />
                                     <Campo etiqueta="Observaciones" valor={c.observaciones} />
                                     <Campo etiqueta="Peso / Temperatura" valor={[c.peso, c.temperatura].filter(Boolean).join(' / ') || null} />
 

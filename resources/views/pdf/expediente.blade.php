@@ -21,6 +21,7 @@
             'Tratamiento' => $consulta->trata,
             'Medicamentos' => $consulta->tratamiento,
             'Indicaciones' => $consulta->receta,
+            'Recomendaciones' => $consulta->recomendaciones,
             'Fecha siguiente cita' => $consulta->fechasiguientecita,
         ];
 
