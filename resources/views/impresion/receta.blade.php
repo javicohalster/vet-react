@@ -174,6 +174,13 @@
             </tbody>
         </table>
 
+        @if ($consulta->recomendaciones)
+            <div class="observaciones">
+                <h2>Recomendaciones</h2>
+                {!! nl2br(e($consulta->recomendaciones)) !!}
+            </div>
+        @endif
+
         @if ($consulta->diagnostico)
             <div class="observaciones">
                 <h2>Observaciones / Diagnóstico</h2>

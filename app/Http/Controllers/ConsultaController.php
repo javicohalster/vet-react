@@ -122,6 +122,7 @@ class ConsultaController extends Controller
             'examenes' => ['nullable', 'string', 'max:1000'],
             'tratamiento' => ['nullable', 'string', 'max:1000'],
             'trata' => ['nullable', 'string', 'max:255'],
+            'recomendaciones' => ['nullable', 'string', 'max:2000'],
             'observaciones' => ['nullable', 'string', 'max:1000'],
             'temperatura' => ['nullable', 'string', 'max:100'],
             'peso' => ['nullable', 'string', 'max:50'],
@@ -286,7 +287,7 @@ class ConsultaController extends Controller
     private function camposAtencion(Query $consulta): array
     {
         $campos = [
-            'sintomas', 'examenes', 'tratamiento', 'trata', 'observaciones', 'temperatura',
+            'sintomas', 'examenes', 'tratamiento', 'trata', 'recomendaciones', 'observaciones', 'temperatura',
             'peso', 'receta', 'diagnostico', 'tipo', 'doctorConsulta', 'fecharegistra',
             'fechasiguientecita', 'fechavacuna', 'tipovacuna', 'diasrevacuna',
             'fechavacunasiguiente', 'fechadesparasitacion', 'pesodesparasitacion',

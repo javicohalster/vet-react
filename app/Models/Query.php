@@ -42,6 +42,7 @@ class Query extends Model
         'examenes',
         'tratamiento',
         'trata',
+        'recomendaciones',
         'observaciones',
         'temperatura',
         'peso',

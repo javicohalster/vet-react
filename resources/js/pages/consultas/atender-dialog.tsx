@@ -89,7 +89,7 @@ const ESTADOS_ALTA = ['En tratamiento', 'Recuperado - alta médica', 'Remitido a
 
 /** "tipo" nunca se muestra en el formulario: el sistema original lo fijaba en "REC" (registro). */
 const CAMPOS_INICIALES: Record<string, string> = {
-    sintomas: '', examenes: '', tratamiento: '', trata: '', observaciones: '', temperatura: '', peso: '',
+    sintomas: '', examenes: '', tratamiento: '', trata: '', recomendaciones: '', observaciones: '', temperatura: '', peso: '',
     receta: '', diagnostico: '', tipo: 'REC', doctorConsulta: '', fecharegistra: '', fechasiguientecita: '',
     fechavacuna: '', tipovacuna: '', diasrevacuna: '', fechavacunasiguiente: '',
     fechadesparasitacion: '', pesodesparasitacion: '', descripciondesparacitacion: '', posologia: '', dosis: '',
@@ -243,6 +243,7 @@ export function AtenderDialog({
                                 <Campo label="Diagnóstico" area value={campos.diagnostico} onChange={set('diagnostico')} error={errores.diagnostico} disabled={soloLectura} className="sm:col-span-2" />
                                 <Campo label="Tratamiento" value={campos.trata} onChange={set('trata')} error={errores.trata} disabled={soloLectura} />
                                 <Campo label="Medicamentos" area value={campos.tratamiento} onChange={set('tratamiento')} error={errores.tratamiento} disabled={soloLectura} />
+                                <Campo label="Recomendaciones" area value={campos.recomendaciones} onChange={set('recomendaciones')} error={errores.recomendaciones} disabled={soloLectura} className="sm:col-span-2" />
                                 <Campo label="Indicaciones" area value={campos.receta} onChange={set('receta')} error={errores.receta} disabled={soloLectura} className="sm:col-span-2" />
                                 <Campo label="Observaciones" area value={campos.observaciones} onChange={set('observaciones')} error={errores.observaciones} disabled={soloLectura} className="sm:col-span-2" />
                                 <Campo label="Temperatura" value={campos.temperatura} onChange={set('temperatura')} error={errores.temperatura} disabled={soloLectura} />
