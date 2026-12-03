@@ -6,10 +6,12 @@ use App\Mail\RecordatorioCita;
 use App\Models\ConsultaVacuna;
 use App\Models\Query;
 use App\Models\Unity;
+use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 /**
  * Avisa por correo a los propietarios cuyo paciente tiene, para mañana, una
@@ -47,6 +49,7 @@ class EnviarRecordatorios extends Command
             ->get(['id', 'paciente_id', 'fechasiguientecita', 'fechavacunasiguiente', 'fechasigueintedesparasitacion']);
 
         $enviados = 0;
+        $fallidos = 0;
 
         foreach ($consultas as $consulta) {
             $paciente = $consulta->paciente;
@@ -59,16 +62,11 @@ class EnviarRecordatorios extends Command
                     continue;
                 }
 
-                Mail::to($paciente->email)->send(new RecordatorioCita(
-                    paciente: $paciente->nombres,
-                    propietario: $paciente->apellidos,
-                    motivo: $motivo,
-                    fecha: $fechaLegible,
-                    clinica: $clinica,
-                ));
-
-                Log::info("Recordatorio ({$motivo}) enviado a {$paciente->email} — consulta #{$consulta->id}");
-                $enviados++;
+                if ($this->enviar($paciente, $motivo, $fechaLegible, $clinica, "consulta #{$consulta->id}")) {
+                    $enviados++;
+                } else {
+                    $fallidos++;
+                }
             }
         }
 
@@ -85,19 +83,41 @@ class EnviarRecordatorios extends Command
                 continue;
             }
 
-            Mail::to($paciente->email)->send(new RecordatorioCita(
-                paciente: $paciente->nombres,
-                propietario: $paciente->apellidos,
-                motivo: 'una vacuna',
-                fecha: $fechaLegible,
-                clinica: $clinica,
-            ));
-
-            Log::info("Recordatorio (una vacuna) enviado a {$paciente->email} — consulta_vacuna #{$vacuna->id}");
-            $enviados++;
+            if ($this->enviar($paciente, 'una vacuna', $fechaLegible, $clinica, "consulta_vacuna #{$vacuna->id}")) {
+                $enviados++;
+            } else {
+                $fallidos++;
+            }
         }
 
-        $this->info("Recordatorios enviados: {$enviados}");
+        $this->info("Recordatorios enviados: {$enviados}, fallidos: {$fallidos}");
+        Log::info("recordatorios:enviar terminó — enviados: {$enviados}, fallidos: {$fallidos}");
+    }
+
+    /**
+     * Envía un recordatorio. Un correo malo (dirección inválida, rechazo del
+     * servidor) no debe cortar el envío al resto de pacientes, así que el
+     * error se registra y se sigue con el siguiente.
+     */
+    private function enviar(User $paciente, string $motivo, string $fecha, ?Unity $clinica, string $origen): bool
+    {
+        try {
+            Mail::to(trim($paciente->email))->send(new RecordatorioCita(
+                paciente: (string) $paciente->nombres,
+                propietario: (string) $paciente->apellidos,
+                motivo: $motivo,
+                fecha: $fecha,
+                clinica: $clinica,
+            ));
+        } catch (Throwable $e) {
+            Log::error("Recordatorio ({$motivo}) NO enviado a {$paciente->email} — {$origen}: {$e->getMessage()}");
+
+            return false;
+        }
+
+        Log::info("Recordatorio ({$motivo}) enviado a {$paciente->email} — {$origen}");
+
+        return true;
     }
 
     /** @return array<string, string> columna de `queries` => texto del motivo para el correo */
