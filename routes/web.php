@@ -18,6 +18,7 @@ use App\Http\Controllers\RecepcionistaController;
 use App\Http\Controllers\RecetaController;
 use App\Http\Controllers\RevisarController;
 use App\Http\Controllers\RolController;
+use App\Http\Controllers\TipoDesparasitanteController;
 use App\Http\Controllers\TipoVacunaController;
 use Illuminate\Support\Facades\Route;
 
@@ -143,6 +144,13 @@ Route::middleware(['auth', 'role:administrador|doctor|recepcionista'])->group(fu
         Route::post('vacunas', [TipoVacunaController::class, 'store'])->name('vacunas.store')->middleware('permission:crear-vacunas');
         Route::put('vacunas/{vacuna}', [TipoVacunaController::class, 'update'])->name('vacunas.update')->middleware('permission:editar-vacunas');
         Route::delete('vacunas/{vacuna}', [TipoVacunaController::class, 'destroy'])->name('vacunas.destroy')->middleware('permission:eliminar-vacunas');
+    });
+
+    Route::middleware('permission:leer-desparasitantes')->group(function () {
+        Route::get('desparasitantes', [TipoDesparasitanteController::class, 'index'])->name('desparasitantes.index');
+        Route::post('desparasitantes', [TipoDesparasitanteController::class, 'store'])->name('desparasitantes.store')->middleware('permission:crear-desparasitantes');
+        Route::put('desparasitantes/{desparasitante}', [TipoDesparasitanteController::class, 'update'])->name('desparasitantes.update')->middleware('permission:editar-desparasitantes');
+        Route::delete('desparasitantes/{desparasitante}', [TipoDesparasitanteController::class, 'destroy'])->name('desparasitantes.destroy')->middleware('permission:eliminar-desparasitantes');
     });
 
     // --- Configuración ----------------------------------------------------

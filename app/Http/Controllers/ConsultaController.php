@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\Ordenable;
 use App\Models\ConsultaVacuna;
 use App\Models\Query;
+use App\Models\TipoDesparasitante;
 use App\Models\TipoVacuna;
 use App\Models\User;
 use Illuminate\Contracts\Database\Eloquent\Builder;
@@ -78,6 +79,7 @@ class ConsultaController extends Controller
                 'atendidas' => Query::query()->visiblesPara($usuario)->atendidas()->count(),
             ],
             'tiposVacuna' => TipoVacuna::orderBy('nombre')->pluck('nombre'),
+            'tiposDesparasitante' => TipoDesparasitante::orderBy('nombre')->pluck('nombre'),
         ]);
     }
 

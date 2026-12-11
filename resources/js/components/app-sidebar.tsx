@@ -52,6 +52,7 @@ const mainNavItems: NavItem[] = [
             { title: 'Recepcionistas', url: '/recepcionistas', permission: 'leer-recepcionistas' },
             { title: 'Especialidades', url: '/especialidades', permission: 'leer-especialidades' },
             { title: 'Vacunas', url: '/vacunas', permission: 'leer-vacunas' },
+            { title: 'Desparasitantes', url: '/desparasitantes', permission: 'leer-desparasitantes' },
         ],
     },
     {
