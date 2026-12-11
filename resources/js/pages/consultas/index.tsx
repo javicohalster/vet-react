@@ -39,9 +39,10 @@ interface ConsultasIndexProps {
     filtros: { buscar: string; orden: string; direccion: 'asc' | 'desc' };
     contadores: { pendientes: number; atendidas: number };
     tiposVacuna: string[];
+    tiposDesparasitante: string[];
 }
 
-export default function ConsultasIndex({ consultas, pestana, filtros, contadores, tiposVacuna }: ConsultasIndexProps) {
+export default function ConsultasIndex({ consultas, pestana, filtros, contadores, tiposVacuna, tiposDesparasitante }: ConsultasIndexProps) {
     const { can } = usePermissions();
     const [consultaId, setConsultaId] = useState<number | null>(null);
     const [eliminarId, setEliminarId] = useState<number | null>(null);
@@ -123,7 +124,7 @@ export default function ConsultasIndex({ consultas, pestana, filtros, contadores
                 />
             </div>
 
-            <AtenderDialog consultaId={consultaId} onClose={() => setConsultaId(null)} tiposVacuna={tiposVacuna} />
+            <AtenderDialog consultaId={consultaId} onClose={() => setConsultaId(null)} tiposVacuna={tiposVacuna} tiposDesparasitante={tiposDesparasitante} />
 
             <AlertDialog open={eliminarId !== null} onOpenChange={(abierto) => !abierto && setEliminarId(null)}>
                 <AlertDialogContent>

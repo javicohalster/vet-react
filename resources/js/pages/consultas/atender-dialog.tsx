@@ -70,14 +70,10 @@ function calcularFechaSiguiente(fecha: string, dias: string): string {
 
 /** Listas fijas heredadas del formulario original (nunca vinieron de una tabla). */
 // Los tipos de vacuna ya no son una lista fija: se administran en
-// Mantenimiento > Vacunas y llegan como prop (tiposVacuna).
+// Mantenimiento > Vacunas y llegan como prop (tiposVacuna). Lo mismo los
+// desparasitantes: Mantenimiento > Desparasitantes (tiposDesparasitante).
 
 const DIAS_REVACUNAR = ['15', '18', '21', '30', '120', '365'];
-
-const PRODUCTOS_DESPARASITANTE = [
-    'ALCOBEST 25%', 'ALBEX TABLETAS', 'IVERMECTINA 1%', 'ALBENDAZOL POTENCIADO',
-    'PIRANTEL + PRAZIQUANTEL', 'CESTODAN', 'CANICUR', 'FEBENDAZOL',
-];
 
 const POSOLOGIAS = ['ORAL', 'INTRAMUSCULAR', 'SUBCUTANEA'];
 
@@ -105,10 +101,12 @@ export function AtenderDialog({
     consultaId,
     onClose,
     tiposVacuna,
+    tiposDesparasitante,
 }: {
     consultaId: number | null;
     onClose: () => void;
     tiposVacuna: string[];
+    tiposDesparasitante: string[];
 }) {
     const { can } = usePermissions();
     const [detalle, setDetalle] = useState<DetalleConsulta | null>(null);
@@ -324,7 +322,7 @@ export function AtenderDialog({
                             <TabsContent value="desparasitacion" className="grid gap-4 sm:grid-cols-2">
                                 <Campo label="Fecha de desparasitación" tipo="date" value={campos.fechadesparasitacion} onChange={setDesparasitacion('fechadesparasitacion')} error={errores.fechadesparasitacion} disabled={soloLectura} />
                                 <Campo label="Peso (Kg.)" value={campos.pesodesparasitacion} onChange={set('pesodesparasitacion')} error={errores.pesodesparasitacion} disabled={soloLectura} />
-                                <CampoSelect label="Descripción" value={campos.descripciondesparacitacion} onChange={set('descripciondesparacitacion')} error={errores.descripciondesparacitacion} disabled={soloLectura} opciones={PRODUCTOS_DESPARASITANTE} />
+                                <CampoSelect label="Descripción" value={campos.descripciondesparacitacion} onChange={set('descripciondesparacitacion')} error={errores.descripciondesparacitacion} disabled={soloLectura} opciones={tiposDesparasitante} />
                                 <CampoSelect label="Posología" value={campos.posologia} onChange={set('posologia')} error={errores.posologia} disabled={soloLectura} opciones={POSOLOGIAS} />
                                 <Campo label="Dosis" value={campos.dosis} onChange={set('dosis')} error={errores.dosis} disabled={soloLectura} />
                                 <CampoSelect label="Días a desparasitar" value={campos.diasdesparacitar} onChange={setDesparasitacion('diasdesparacitar')} error={errores.diasdesparacitar} disabled={soloLectura} opciones={DIAS_REVACUNAR} />
