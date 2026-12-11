@@ -99,7 +99,8 @@ export function EspedienteDialog({ pacienteId, onClose }: { pacienteId: number |
                                     <Campo etiqueta="Indicaciones" valor={c.receta} />
                                     <Campo etiqueta="Recomendaciones" valor={c.recomendaciones} />
                                     <Campo etiqueta="Observaciones" valor={c.observaciones} />
-                                    <Campo etiqueta="Peso / Temperatura" valor={[c.peso, c.temperatura].filter(Boolean).join(' / ') || null} />
+                                    <Campo etiqueta="Peso (Kg.)" valor={c.peso} />
+                                    <Campo etiqueta="Temperatura" valor={c.temperatura} />
 
                                     {c.vacunas.length > 0 ? (
                                         <div className="sm:col-span-2">

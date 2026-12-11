@@ -137,7 +137,13 @@ class PacienteController extends Controller
                 'receta' => $consulta->receta,
                 'observaciones' => $consulta->observaciones,
                 'temperatura' => $consulta->temperatura,
-                'peso' => $consulta->peso,
+                // El peso se registra en la pestaña que se usó al atender
+                // (general, desparasitación, cirugía u hospitalización); se
+                // muestra el primero que tenga valor.
+                'peso' => collect([
+                    $consulta->peso, $consulta->pesodesparasitacion,
+                    $consulta->pesocirugia, $consulta->pesohospitalizar,
+                ])->map(fn ($p) => trim((string) $p))->first(fn ($p) => $p !== ''),
                 // Vacuna "suelta" heredada: solo se usa si la consulta no tiene
                 // filas en la lista nueva (consultas de antes de esa función).
                 'tipovacuna' => $consulta->tipovacuna,
