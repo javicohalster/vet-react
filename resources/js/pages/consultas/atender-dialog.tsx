@@ -73,7 +73,7 @@ function calcularFechaSiguiente(fecha: string, dias: string): string {
 // Mantenimiento > Vacunas y llegan como prop (tiposVacuna). Lo mismo los
 // desparasitantes: Mantenimiento > Desparasitantes (tiposDesparasitante).
 
-const DIAS_REVACUNAR = ['15', '18', '21', '30', '120', '365'];
+const DIAS_REVACUNAR = ['15', '18', '21', '30', '120', '180', '365'];
 
 const POSOLOGIAS = ['ORAL', 'INTRAMUSCULAR', 'SUBCUTANEA'];
 
